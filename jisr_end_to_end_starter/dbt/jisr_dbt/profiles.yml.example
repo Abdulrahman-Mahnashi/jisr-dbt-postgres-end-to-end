@@ -1,0 +1,12 @@
+# ~/.dbt/profiles.yml example
+jisr_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      user: YOUR_USER
+      password: YOUR_PASSWORD
+      port: 5432
+      dbname: jisr_demo
+      schema: staging

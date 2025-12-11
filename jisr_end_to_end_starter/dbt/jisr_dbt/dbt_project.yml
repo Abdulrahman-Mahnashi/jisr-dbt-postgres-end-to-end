@@ -1,0 +1,13 @@
+name: 'jisr_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'jisr_dbt'
+
+models:
+  jisr_dbt:
+    +materialized: view
+    staging:
+      +schema: staging
+    marts:
+      +schema: marts

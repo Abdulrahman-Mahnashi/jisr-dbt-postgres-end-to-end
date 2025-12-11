@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: jisr_raw
+    schema: raw
+    tables:
+      - name: employees
+        description: "Raw list of employees from JISR."
+      - name: employment_contracts
+        description: "Contracts per employee."
+      - name: salary_components
+        description: "Catalog of earning/deduction components."
+
+models:
+  - name: stg_employees
+    description: "Clean employees"
+    columns:
+      - name: employee_id
+        tests: [not_null, unique]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['active','inactive','terminated']
+
+  - name: fct_monthly_payroll
+    description: "Monthly payroll snapshot (demo logic)."
+    columns:
+      - name: employee_id
+        tests: [not_null]
+      - name: net_salary
+        tests: [not_null]
